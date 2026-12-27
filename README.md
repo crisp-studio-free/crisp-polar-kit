@@ -6,10 +6,11 @@ Lemon Squeezy stops processing payments (including subscription renewals) on **M
 
 Version 1.0.0 · CS Crisp Studio
 
-[![Crisp Polar Kit — Workers + Polar starter, LS → Polar migration CLI, local MCP server](assets/card.png)](https://buy.polar.sh/polar_cl_F3TX2pNsQR92Cz4YcOzUECv0KfR5c3MgWz43y1BpfrH)
+[![Crisp Polar Kit — Workers + Polar starter, LS → Polar migration CLI, local MCP server](assets/card.png)](https://crisp-studio-hub.pages.dev/crisp-polar-kit/demo/)
 
 - **Pro — US$49 one-time, lifetime, up to 5 devices:** https://buy.polar.sh/polar_cl_F3TX2pNsQR92Cz4YcOzUECv0KfR5c3MgWz43y1BpfrH
-- **Store (CS Crisp Studio hub):** https://crisp-studio-hub.pages.dev/
+- **Live demo (fee calculator, webhook diff viewer, checklist):** https://crisp-studio-hub.pages.dev/crisp-polar-kit/demo/
+- **Product page (store):** https://crisp-studio-hub.pages.dev/p/crisp-polar-kit/
 - **Official MCP Registry:** `io.github.crisp-studio-free/crisp-polar-kit` (metadata listing — the MCP server ships in the Pro package)
 - **Support:** a27685608@gmail.com
 
