@@ -1,0 +1,460 @@
+{
+  "sources": {
+    "checkedOn": "2026-12-27",
+    "lsEvents": "https://docs.lemonsqueezy.com/help/webhooks/event-types",
+    "lsRequests": "https://docs.lemonsqueezy.com/help/webhooks/webhook-requests",
+    "polarEvents": "https://polar.sh/docs/integrate/webhooks/events",
+    "polarDelivery": "https://polar.sh/docs/integrate/webhooks/delivery"
+  },
+  "requestedEvents": [
+    "order_created",
+    "order_refunded",
+    "subscription_created",
+    "subscription_updated",
+    "subscription_cancelled",
+    "subscription_expired",
+    "subscription_payment_success",
+    "subscription_payment_failed",
+    "license_key_created",
+    "license_key_updated"
+  ],
+  "includeAll": false,
+  "rows": [
+    {
+      "ls": "order_created",
+      "polar": [
+        "order.created",
+        "order.updated",
+        "order.paid"
+      ],
+      "status": "split",
+      "action": "Fulfil on `order.paid` only (order.created / order.updated can be pending).",
+      "notes": "Polar sends order.created (pending), then order.updated and order.paid once payment settles. Use order.paid for delivery, license provisioning and emails.",
+      "fields": [
+        {
+          "from": "meta.event_name",
+          "to": "type",
+          "change": "renamed"
+        },
+        {
+          "from": "data.id",
+          "to": "data.id",
+          "change": "renamed",
+          "note": "LS numeric id → Polar UUID. Store the Polar order id; keep the LS id in metadata if you need to reconcile."
+        },
+        {
+          "from": "data.attributes.user_email",
+          "to": "data.customer.email",
+          "change": "moved"
+        },
+        {
+          "from": "data.attributes.total",
+          "to": "data.total_amount",
+          "change": "renamed",
+          "note": "Both integer cents."
+        },
+        {
+          "from": "data.attributes.subtotal",
+          "to": "data.subtotal_amount",
+          "change": "renamed"
+        },
+        {
+          "from": "data.attributes.tax",
+          "to": "data.tax_amount",
+          "change": "renamed"
+        },
+        {
+          "from": "data.attributes.currency",
+          "to": "data.currency",
+          "change": "same"
+        },
+        {
+          "from": "data.attributes.status",
+          "to": "data.status",
+          "change": "same",
+          "note": "LS 'paid' → Polar 'paid'. Polar adds 'partially_refunded'."
+        },
+        {
+          "from": "data.attributes.first_order_item.product_id",
+          "to": "data.product_id",
+          "change": "renamed",
+          "note": "LS int → Polar UUID. Map via your product mapping table."
+        },
+        {
+          "from": "data.attributes.first_order_item.variant_id",
+          "to": "data.product_id",
+          "change": "removed",
+          "note": "Polar has no variant on the order; each Polar price is its own price row."
+        },
+        {
+          "from": "meta.custom_data",
+          "to": "data.metadata",
+          "change": "moved",
+          "note": "LS custom_data (checkout custom data) → Polar order metadata you set on the checkout session."
+        },
+        {
+          "from": "data.attributes.created_at",
+          "to": "data.created_at",
+          "change": "same"
+        },
+        {
+          "from": "data.attributes.refunded",
+          "to": "data.refunded_amount",
+          "change": "derived",
+          "verify": true,
+          "note": "LS boolean → Polar amount in cents."
+        },
+        {
+          "from": "—",
+          "to": "data.billing_reason",
+          "change": "added",
+          "note": "purchase | subscription_create | subscription_cycle | subscription_update | subscription_meter_cycle."
+        }
+      ],
+      "verifyCount": 1
+    },
+    {
+      "ls": "order_refunded",
+      "polar": [
+        "order.refunded",
+        "refund.created",
+        "refund.updated"
+      ],
+      "status": "direct",
+      "action": "Revoke entitlement on `order.refunded`; use refund.* only for accounting.",
+      "notes": "Polar sends order.refunded for full and partial refunds, plus refund.created / refund.updated. Original transaction fees are not returned on either platform.",
+      "fields": [
+        {
+          "from": "data.attributes.refunded",
+          "to": "data.refunded_amount",
+          "change": "derived",
+          "verify": true
+        },
+        {
+          "from": "data.attributes.status",
+          "to": "data.status",
+          "change": "renamed",
+          "note": "Polar: 'refunded' or 'partially_refunded'."
+        },
+        {
+          "from": "data.attributes.user_email",
+          "to": "data.customer.email",
+          "change": "moved"
+        },
+        {
+          "from": "data.attributes.total",
+          "to": "data.total_amount",
+          "change": "renamed"
+        }
+      ],
+      "verifyCount": 1
+    },
+    {
+      "ls": "subscription_created",
+      "polar": [
+        "subscription.created",
+        "subscription.active"
+      ],
+      "status": "split",
+      "action": "Grant access on `subscription.active` (subscription.created can still be incomplete).",
+      "notes": "Polar subscription.created fires before the first payment is confirmed; subscription.active follows once paid.",
+      "fields": [
+        {
+          "from": "data.attributes.status",
+          "to": "data.status",
+          "change": "renamed"
+        },
+        {
+          "from": "data.attributes.user_email",
+          "to": "data.customer.email",
+          "change": "moved"
+        },
+        {
+          "from": "data.attributes.product_id",
+          "to": "data.product_id",
+          "change": "renamed"
+        },
+        {
+          "from": "data.attributes.variant_id",
+          "to": "data.product_id",
+          "change": "removed",
+          "note": "Polar subscriptions point at a product, not a variant."
+        },
+        {
+          "from": "data.attributes.renews_at",
+          "to": "data.current_period_end",
+          "change": "renamed"
+        },
+        {
+          "from": "data.attributes.created_at",
+          "to": "data.started_at",
+          "change": "renamed"
+        },
+        {
+          "from": "meta.custom_data",
+          "to": "data.metadata",
+          "change": "moved"
+        }
+      ],
+      "verifyCount": 0
+    },
+    {
+      "ls": "subscription_updated",
+      "polar": [
+        "subscription.updated"
+      ],
+      "status": "direct",
+      "action": "Treat as the catch-all: re-read status, period end and cancel_at_period_end.",
+      "notes": "Polar sends subscription.updated alongside every specific subscription.* event.",
+      "fields": [
+        {
+          "from": "data.attributes.status",
+          "to": "data.status",
+          "change": "renamed"
+        },
+        {
+          "from": "data.attributes.cancelled",
+          "to": "data.cancel_at_period_end",
+          "change": "derived",
+          "note": "LS cancelled boolean → Polar cancel_at_period_end boolean."
+        },
+        {
+          "from": "data.attributes.renews_at",
+          "to": "data.current_period_end",
+          "change": "renamed"
+        },
+        {
+          "from": "data.attributes.ends_at",
+          "to": "data.ends_at",
+          "change": "same",
+          "verify": true
+        },
+        {
+          "from": "data.attributes.pause",
+          "to": "data.status === \"paused\"",
+          "change": "derived",
+          "verify": true
+        }
+      ],
+      "verifyCount": 2
+    },
+    {
+      "ls": "subscription_cancelled",
+      "polar": [
+        "subscription.canceled",
+        "subscription.updated"
+      ],
+      "status": "direct",
+      "action": "Keep access until current_period_end; revoke on `subscription.revoked`.",
+      "notes": "Polar: default cancellation keeps access until the end of the period.",
+      "fields": [
+        {
+          "from": "data.attributes.status",
+          "to": "data.status",
+          "change": "renamed",
+          "note": "LS 'cancelled' (two l) → Polar 'canceled' (one l)."
+        },
+        {
+          "from": "data.attributes.ends_at",
+          "to": "data.ends_at",
+          "change": "same",
+          "verify": true
+        },
+        {
+          "from": "data.attributes.cancelled",
+          "to": "data.cancel_at_period_end",
+          "change": "derived"
+        }
+      ],
+      "verifyCount": 1
+    },
+    {
+      "ls": "subscription_expired",
+      "polar": [
+        "subscription.revoked",
+        "subscription.updated"
+      ],
+      "status": "renamed",
+      "action": "Revoke access on `subscription.revoked` (also fires when payment retries are exhausted).",
+      "notes": "",
+      "fields": [
+        {
+          "from": "data.attributes.status",
+          "to": "data.status",
+          "change": "renamed",
+          "note": "LS 'expired' → Polar 'revoked' event; subscription status becomes 'canceled' or 'unpaid'."
+        },
+        {
+          "from": "data.attributes.ends_at",
+          "to": "data.ended_at",
+          "change": "renamed",
+          "verify": true
+        }
+      ],
+      "verifyCount": 1
+    },
+    {
+      "ls": "subscription_payment_success",
+      "polar": [
+        "order.paid",
+        "subscription.cycled",
+        "order.updated"
+      ],
+      "status": "split",
+      "action": "Record renewals from `order.paid` where billing_reason is subscription_cycle, or from subscription.cycled.",
+      "notes": "Polar renewal sequence: subscription.cycled → subscription.updated → order.created → order.updated → order.paid.",
+      "fields": [
+        {
+          "from": "data.attributes.total",
+          "to": "data.total_amount",
+          "change": "renamed"
+        },
+        {
+          "from": "data.attributes.status",
+          "to": "data.status",
+          "change": "renamed"
+        },
+        {
+          "from": "—",
+          "to": "data.billing_reason",
+          "change": "added"
+        }
+      ],
+      "verifyCount": 0
+    },
+    {
+      "ls": "subscription_payment_failed",
+      "polar": [
+        "subscription.past_due",
+        "subscription.updated"
+      ],
+      "status": "renamed",
+      "action": "Start dunning messaging on `subscription.past_due`.",
+      "notes": "",
+      "fields": [
+        {
+          "from": "data.attributes.status",
+          "to": "data.status",
+          "change": "renamed",
+          "note": "Polar 'past_due'."
+        }
+      ],
+      "verifyCount": 0
+    },
+    {
+      "ls": "license_key_created",
+      "polar": [
+        "benefit_grant.created",
+        "customer.state_changed"
+      ],
+      "status": "split",
+      "action": "Listen to `benefit_grant.created` (license_keys benefit) and/or `customer.state_changed`.",
+      "notes": "Polar delivers a license key as a benefit grant of type license_keys. The key value is read from the customer state (granted_benefits[].properties) or the customer portal — confirm the exact properties shape in your sandbox.",
+      "fields": [
+        {
+          "from": "data.attributes.key",
+          "to": "data.properties.license_key.key",
+          "change": "moved",
+          "verify": true,
+          "note": "Key value is not guaranteed in the webhook; fetch customer state by customer_id if properties only carry ids."
+        },
+        {
+          "from": "data.attributes.status",
+          "to": "data.is_granted / data.is_revoked",
+          "change": "derived"
+        },
+        {
+          "from": "data.attributes.activation_limit",
+          "to": "benefit.properties.activations.limit",
+          "change": "moved",
+          "verify": true,
+          "note": "Activation limit is configured on the Polar benefit, not per key."
+        },
+        {
+          "from": "data.attributes.user_email",
+          "to": "data.customer.email",
+          "change": "moved"
+        },
+        {
+          "from": "data.attributes.order_id",
+          "to": "data.order_id",
+          "change": "renamed",
+          "verify": true
+        }
+      ],
+      "verifyCount": 3
+    },
+    {
+      "ls": "license_key_updated",
+      "polar": [
+        "benefit_grant.updated",
+        "benefit_grant.revoked"
+      ],
+      "status": "renamed",
+      "action": "Sync key state (granted / disabled / revoked) on benefit_grant.updated and benefit_grant.revoked.",
+      "notes": "A key that is disabled or revoked no longer validates. Rotating a key fires benefit_grant.updated.",
+      "fields": [
+        {
+          "from": "data.attributes.status",
+          "to": "data.is_granted / data.properties",
+          "change": "derived",
+          "verify": true
+        },
+        {
+          "from": "data.attributes.activations_count",
+          "to": "—",
+          "change": "removed",
+          "note": "Read activation state from the Polar license-key API instead."
+        }
+      ],
+      "verifyCount": 1
+    }
+  ],
+  "unmappedRequested": [],
+  "lsEventsNotSubscribed": [
+    "dispute_created",
+    "dispute_resolved",
+    "customer_updated",
+    "subscription_resumed",
+    "subscription_paused",
+    "subscription_unpaused",
+    "subscription_plan_changed",
+    "subscription_payment_recovered",
+    "subscription_payment_refunded",
+    "subscription_migrated"
+  ],
+  "polarOnly": [
+    {
+      "event": "customer.state_changed",
+      "why": "One payload with active subscriptions, granted benefits and meter balances — often enough for access control."
+    },
+    {
+      "event": "benefit_grant.created / revoked",
+      "why": "Licence key and file grants, e.g. from the Lemon Squeezy migration benefit setup."
+    },
+    {
+      "event": "refund.created / refund.updated",
+      "why": "Refund lifecycle in addition to order.refunded."
+    },
+    {
+      "event": "subscription.cycled",
+      "why": "Fires at the start of every new billing period, before the renewal payment is attempted."
+    },
+    {
+      "event": "subscription.migrated",
+      "why": "Sent when Polar takes over a subscription migrated from Lemon Squeezy."
+    },
+    {
+      "event": "checkout.created / updated / expired",
+      "why": "Abandoned checkout recovery."
+    }
+  ],
+  "summary": {
+    "mapped": 10,
+    "split": 4,
+    "renamed": 3,
+    "noEquivalent": 0,
+    "fieldsToVerify": 10,
+    "statusMapRows": 7
+  }
+}

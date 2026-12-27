@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "crisp-polar-kit": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/crisp-polar-kit/mcp/server.mjs"]
+    }
+  }
+}

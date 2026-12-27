@@ -1,0 +1,41 @@
+Crisp Polar Kit / Migrator — License
+Copyright (c) 2026 CS Crisp Studio. All rights reserved.
+
+The free tier of the MCP server — the audit_ls_export tool — may be used for personal
+and commercial projects free of charge.
+
+The Pro features — the Cloudflare Workers + Polar starter template, the ls-to-polar
+migration CLI, the MCP tools plan_polar_migration, diff_webhook_events and
+generate_worker_config, and the offline demo — require a Pro license (one-time
+purchase, US$49):
+
+1. Grant. A Pro license grants you a non-exclusive, non-transferable, lifetime
+   license to use Crisp Polar Kit / Migrator (the worker template, the CLI, the
+   local MCP server, the shared library and bundled sample export) in unlimited
+   personal and commercial projects, including commercial products you build and
+   sell with it. One license key covers up to five (5) devices; activations can be
+   released at any time in the Polar customer portal.
+
+2. Your store data stays yours. Exports, migration plans, diff reports and configs
+   you generate belong to you; this license places no claim on them and does not
+   change the terms of the services you use (Lemon Squeezy, Polar, Cloudflare).
+
+3. Restrictions. You may not sell, resell, sublicense, redistribute or publish the
+   Pro files (worker template, CLI, library, MCP bundle) or the ZIP as a template,
+   starter kit, boilerplate, migration tool or similar product, whether paid or
+   free. You may not share license keys.
+
+4. Ownership. CS Crisp Studio retains all copyright and intellectual property
+   rights in the Pro software. No trademark rights are granted.
+
+5. Warranty. The software is provided "as is", without warranty of any kind,
+   express or implied, including but not limited to the warranties of
+   merchantability, fitness for a particular purpose and non-infringement. Fee
+   figures, event names and API shapes reflect the official documentation on the
+   dates noted in the files and may change; re-check them before relying on them.
+
+6. Refunds. Requests within 14 days of purchase are handled at the support
+   address below.
+
+Support: a27685608@gmail.com
+Store: https://crisp-studio-hub.pages.dev/

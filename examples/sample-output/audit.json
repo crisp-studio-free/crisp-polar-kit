@@ -1,0 +1,232 @@
+{
+  "ok": true,
+  "source": "sample-export",
+  "format": "folder",
+  "files": [
+    "license-keys.csv",
+    "orders.csv",
+    "products.json",
+    "subscriptions.csv",
+    "webhooks.json"
+  ],
+  "counts": {
+    "products": 4,
+    "variants": 6,
+    "orders": 14,
+    "paidOrders": 11,
+    "refundedOrders": 1,
+    "pendingOrders": 2,
+    "subscriptions": 7,
+    "switchingSubscriptions": 6,
+    "activeSubscriptions": 5,
+    "licenseKeys": 9,
+    "unlimitedActivationKeys": 1,
+    "webhookEvents": 10
+  },
+  "revenue": {
+    "currency": "USD",
+    "paidNetCents": 57100,
+    "refundedCents": 2900,
+    "paidNetUsd": 571,
+    "refundedUsd": 29
+  },
+  "products": [
+    {
+      "id": "640",
+      "name": "Waveform Icons Pack",
+      "status": "published",
+      "variants": [
+        {
+          "id": "1330",
+          "name": "Single license",
+          "priceUsd": 29,
+          "recurring": null,
+          "licenseKeyEnabled": true
+        },
+        {
+          "id": "1331",
+          "name": "Studio license",
+          "priceUsd": 79,
+          "recurring": null,
+          "licenseKeyEnabled": true
+        }
+      ]
+    },
+    {
+      "id": "641",
+      "name": "Tidewater Pro",
+      "status": "published",
+      "variants": [
+        {
+          "id": "1340",
+          "name": "Monthly",
+          "priceUsd": 12,
+          "recurring": "1 month",
+          "licenseKeyEnabled": true
+        },
+        {
+          "id": "1341",
+          "name": "Yearly",
+          "priceUsd": 99,
+          "recurring": "1 year",
+          "licenseKeyEnabled": true
+        }
+      ]
+    },
+    {
+      "id": "642",
+      "name": "Tidewater Starter Kit",
+      "status": "published",
+      "variants": [
+        {
+          "id": "1350",
+          "name": "Starter Kit",
+          "priceUsd": 19,
+          "recurring": null,
+          "licenseKeyEnabled": false
+        }
+      ]
+    },
+    {
+      "id": "643",
+      "name": "Legacy Pack (2023)",
+      "status": "unpublished",
+      "variants": [
+        {
+          "id": "1360",
+          "name": "Legacy",
+          "priceUsd": 15,
+          "recurring": null,
+          "licenseKeyEnabled": false
+        }
+      ]
+    }
+  ],
+  "subscriptionsByStatus": {
+    "on_trial": 1,
+    "active": 2,
+    "paused": 1,
+    "past_due": 1,
+    "unpaid": 0,
+    "cancelled": 1,
+    "expired": 1
+  },
+  "licenseKeysByStatus": {
+    "inactive": 2,
+    "activated": 5,
+    "disabled": 1,
+    "expired": 1
+  },
+  "webhookEvents": [
+    "order_created",
+    "order_refunded",
+    "subscription_created",
+    "subscription_updated",
+    "subscription_cancelled",
+    "subscription_expired",
+    "subscription_payment_success",
+    "subscription_payment_failed",
+    "license_key_created",
+    "license_key_updated"
+  ],
+  "findings": [
+    {
+      "severity": "info",
+      "code": "unpublished_product",
+      "message": "Product \"Legacy Pack (2023)\" is unpublished in LS — decide whether to import it as a draft in Polar.",
+      "evidence": {
+        "productId": "643"
+      }
+    },
+    {
+      "severity": "info",
+      "code": "license_variant_without_keys",
+      "message": "Variant \"Monthly\" has license keys enabled but no exported key references it — check that license-keys.csv is complete.",
+      "evidence": {
+        "variantId": "1340"
+      }
+    },
+    {
+      "severity": "info",
+      "code": "refunded_orders",
+      "message": "1 refunded order(s) totalling $29.00 — refunds do not return the original transaction fee on either platform.",
+      "evidence": {
+        "count": 1
+      }
+    },
+    {
+      "severity": "info",
+      "code": "unpaid_orders",
+      "message": "2 pending/failed order(s) — no benefit is granted for these; they are excluded from revenue.",
+      "evidence": {
+        "count": 2
+      }
+    },
+    {
+      "severity": "info",
+      "code": "subscription_statuses",
+      "message": "Subscriptions by status: on_trial 1 · active 2 · paused 1 · past_due 1 · unpaid 0 · cancelled 1 · expired 1. 6 non-expired subscription(s) can switch to Polar (the switch is irreversible).",
+      "evidence": {
+        "byStatus": {
+          "on_trial": 1,
+          "active": 2,
+          "paused": 1,
+          "past_due": 1,
+          "unpaid": 0,
+          "cancelled": 1,
+          "expired": 1
+        }
+      }
+    },
+    {
+      "severity": "warn",
+      "code": "past_due_subscriptions",
+      "message": "1 subscription(s) are past_due — confirm payment status before switching them.",
+      "evidence": {
+        "count": 1
+      }
+    },
+    {
+      "severity": "info",
+      "code": "paused_subscriptions",
+      "message": "1 subscription(s) are paused — Polar pauses at period end; check them individually.",
+      "evidence": {
+        "count": 1
+      }
+    },
+    {
+      "severity": "info",
+      "code": "license_key_statuses",
+      "message": "License keys by status: inactive 2 · activated 5 · disabled 1 · expired 1.",
+      "evidence": {
+        "byStatus": {
+          "inactive": 2,
+          "activated": 5,
+          "disabled": 1,
+          "expired": 1
+        }
+      }
+    },
+    {
+      "severity": "warn",
+      "code": "unlimited_activation_keys",
+      "message": "1 license key(s) have no activation limit — after migration, validate these keys without a device id (Polar does not activate new devices for unlimited keys).",
+      "evidence": {
+        "count": 1
+      }
+    },
+    {
+      "severity": "info",
+      "code": "activated_keys",
+      "message": "7 key(s) already have devices activated — Polar keeps each LS activation under the same ID, so your saved instance_id works as activation_id.",
+      "evidence": {
+        "count": 7
+      }
+    }
+  ],
+  "readiness": {
+    "score": 70,
+    "blockers": 0,
+    "warnings": 2
+  }
+}

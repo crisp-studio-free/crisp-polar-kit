@@ -1,0 +1,456 @@
+{
+  "planVersion": 1,
+  "generatedAt": "2026-12-27T04:25:36.670Z",
+  "dryRun": true,
+  "apiBase": "https://api.polar.sh",
+  "apiVersion": "2026-10",
+  "options": {
+    "activationLimit": 5,
+    "priceMode": "keep",
+    "international": false,
+    "downloadableFile": null
+  },
+  "summary": {
+    "productsToCreate": 6,
+    "licenseBenefits": 4,
+    "fileBenefits": 0,
+    "steps": 14,
+    "priceChanges": 0
+  },
+  "mapping": [
+    {
+      "lsProductId": "640",
+      "lsProduct": "Waveform Icons Pack",
+      "lsVariantId": "1330",
+      "lsVariant": "Single license",
+      "lsPriceCents": 2900,
+      "lsPriceUsd": 29,
+      "lsRecurring": "one-time",
+      "polarProductName": "Waveform Icons Pack — Single license",
+      "polarPriceCents": 2900,
+      "polarPriceUsd": 29,
+      "polarPriceChangeCents": 0,
+      "polarRecurring": "one-time",
+      "currency": "usd",
+      "licenseKeyBenefit": true,
+      "notes": ""
+    },
+    {
+      "lsProductId": "640",
+      "lsProduct": "Waveform Icons Pack",
+      "lsVariantId": "1331",
+      "lsVariant": "Studio license",
+      "lsPriceCents": 7900,
+      "lsPriceUsd": 79,
+      "lsRecurring": "one-time",
+      "polarProductName": "Waveform Icons Pack — Studio license",
+      "polarPriceCents": 7900,
+      "polarPriceUsd": 79,
+      "polarPriceChangeCents": 0,
+      "polarRecurring": "one-time",
+      "currency": "usd",
+      "licenseKeyBenefit": true,
+      "notes": ""
+    },
+    {
+      "lsProductId": "641",
+      "lsProduct": "Tidewater Pro",
+      "lsVariantId": "1340",
+      "lsVariant": "Monthly",
+      "lsPriceCents": 1200,
+      "lsPriceUsd": 12,
+      "lsRecurring": "1 month",
+      "polarProductName": "Tidewater Pro — Monthly",
+      "polarPriceCents": 1200,
+      "polarPriceUsd": 12,
+      "polarPriceChangeCents": 0,
+      "polarRecurring": "1 month",
+      "currency": "usd",
+      "licenseKeyBenefit": true,
+      "notes": ""
+    },
+    {
+      "lsProductId": "641",
+      "lsProduct": "Tidewater Pro",
+      "lsVariantId": "1341",
+      "lsVariant": "Yearly",
+      "lsPriceCents": 9900,
+      "lsPriceUsd": 99,
+      "lsRecurring": "1 year",
+      "polarProductName": "Tidewater Pro — Yearly",
+      "polarPriceCents": 9900,
+      "polarPriceUsd": 99,
+      "polarPriceChangeCents": 0,
+      "polarRecurring": "1 year",
+      "currency": "usd",
+      "licenseKeyBenefit": true,
+      "notes": ""
+    },
+    {
+      "lsProductId": "642",
+      "lsProduct": "Tidewater Starter Kit",
+      "lsVariantId": "1350",
+      "lsVariant": "Starter Kit",
+      "lsPriceCents": 1900,
+      "lsPriceUsd": 19,
+      "lsRecurring": "one-time",
+      "polarProductName": "Tidewater Starter Kit — Starter Kit",
+      "polarPriceCents": 1900,
+      "polarPriceUsd": 19,
+      "polarPriceChangeCents": 0,
+      "polarRecurring": "one-time",
+      "currency": "usd",
+      "licenseKeyBenefit": false,
+      "notes": ""
+    },
+    {
+      "lsProductId": "643",
+      "lsProduct": "Legacy Pack (2023)",
+      "lsVariantId": "1360",
+      "lsVariant": "Legacy",
+      "lsPriceCents": 1500,
+      "lsPriceUsd": 15,
+      "lsRecurring": "one-time",
+      "polarProductName": "Legacy Pack (2023) — Legacy",
+      "polarPriceCents": 1500,
+      "polarPriceUsd": 15,
+      "polarPriceChangeCents": 0,
+      "polarRecurring": "one-time",
+      "currency": "usd",
+      "licenseKeyBenefit": false,
+      "notes": ""
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "id": "product:1330",
+      "type": "product.create",
+      "method": "POST",
+      "path": "/v1/products",
+      "body": {
+        "name": "Waveform Icons Pack — Single license",
+        "description": "120 hand-tuned audio and waveform icons in SVG and Figma.",
+        "visibility": "public",
+        "prices": [
+          {
+            "amount_type": "fixed",
+            "price_amount": 2900,
+            "price_currency": "usd"
+          }
+        ],
+        "metadata": {
+          "ls_product_id": "640",
+          "ls_variant_id": "1330"
+        }
+      },
+      "purpose": "Create Polar product for \"Waveform Icons Pack — Single license\" ($29.00)",
+      "dependsOn": []
+    },
+    {
+      "step": 2,
+      "id": "benefit:license:1330",
+      "type": "benefit.create",
+      "method": "POST",
+      "path": "/v1/benefits",
+      "body": {
+        "type": "license_keys",
+        "description": "Waveform Icons Pack license key",
+        "properties": {
+          "prefix": "WIP",
+          "activations": {
+            "limit": 5,
+            "enable_customer_admin": true
+          }
+        }
+      },
+      "purpose": "License key benefit for \"Waveform Icons Pack\" — prefix WIP, 5 activation(s), self-serve deactivation on",
+      "dependsOn": []
+    },
+    {
+      "step": 3,
+      "id": "attach:benefit:license:1330:product:1330",
+      "type": "product.attachBenefit",
+      "method": "POST",
+      "path": "/v1/products/{product:1330.id}/benefits",
+      "pathParams": [
+        "product:1330"
+      ],
+      "body": {
+        "benefits": [
+          {
+            "id": "{benefit:license:1330.id}",
+            "order": 0
+          }
+        ]
+      },
+      "purpose": "Attach the license-key benefit to \"Waveform Icons Pack — Single license\"",
+      "dependsOn": [
+        "benefit:license:1330",
+        "product:1330"
+      ]
+    },
+    {
+      "step": 4,
+      "id": "product:1331",
+      "type": "product.create",
+      "method": "POST",
+      "path": "/v1/products",
+      "body": {
+        "name": "Waveform Icons Pack — Studio license",
+        "description": "120 hand-tuned audio and waveform icons in SVG and Figma.",
+        "visibility": "public",
+        "prices": [
+          {
+            "amount_type": "fixed",
+            "price_amount": 7900,
+            "price_currency": "usd"
+          }
+        ],
+        "metadata": {
+          "ls_product_id": "640",
+          "ls_variant_id": "1331"
+        }
+      },
+      "purpose": "Create Polar product for \"Waveform Icons Pack — Studio license\" ($79.00)",
+      "dependsOn": []
+    },
+    {
+      "step": 5,
+      "id": "benefit:license:1331",
+      "type": "benefit.create",
+      "method": "POST",
+      "path": "/v1/benefits",
+      "body": {
+        "type": "license_keys",
+        "description": "Waveform Icons Pack license key",
+        "properties": {
+          "prefix": "WIPX",
+          "activations": {
+            "limit": 5,
+            "enable_customer_admin": true
+          }
+        }
+      },
+      "purpose": "License key benefit for \"Waveform Icons Pack\" — prefix WIPX, 5 activation(s), self-serve deactivation on",
+      "dependsOn": []
+    },
+    {
+      "step": 6,
+      "id": "attach:benefit:license:1331:product:1331",
+      "type": "product.attachBenefit",
+      "method": "POST",
+      "path": "/v1/products/{product:1331.id}/benefits",
+      "pathParams": [
+        "product:1331"
+      ],
+      "body": {
+        "benefits": [
+          {
+            "id": "{benefit:license:1331.id}",
+            "order": 0
+          }
+        ]
+      },
+      "purpose": "Attach the license-key benefit to \"Waveform Icons Pack — Studio license\"",
+      "dependsOn": [
+        "benefit:license:1331",
+        "product:1331"
+      ]
+    },
+    {
+      "step": 7,
+      "id": "product:1340",
+      "type": "product.create",
+      "method": "POST",
+      "path": "/v1/products",
+      "body": {
+        "name": "Tidewater Pro — Monthly",
+        "description": "Desktop studio app — macOS and Windows, with updates and support.",
+        "visibility": "public",
+        "prices": [
+          {
+            "amount_type": "fixed",
+            "price_amount": 1200,
+            "price_currency": "usd"
+          }
+        ],
+        "recurring_interval": "month",
+        "recurring_interval_count": 1,
+        "metadata": {
+          "ls_product_id": "641",
+          "ls_variant_id": "1340"
+        }
+      },
+      "purpose": "Create Polar product for \"Tidewater Pro — Monthly\" ($12.00 / 1 month)",
+      "dependsOn": []
+    },
+    {
+      "step": 8,
+      "id": "benefit:license:1340",
+      "type": "benefit.create",
+      "method": "POST",
+      "path": "/v1/benefits",
+      "body": {
+        "type": "license_keys",
+        "description": "Tidewater Pro license key",
+        "properties": {
+          "prefix": "TP",
+          "activations": {
+            "limit": 5,
+            "enable_customer_admin": true
+          }
+        }
+      },
+      "purpose": "License key benefit for \"Tidewater Pro\" — prefix TP, 5 activation(s), self-serve deactivation on",
+      "dependsOn": []
+    },
+    {
+      "step": 9,
+      "id": "attach:benefit:license:1340:product:1340",
+      "type": "product.attachBenefit",
+      "method": "POST",
+      "path": "/v1/products/{product:1340.id}/benefits",
+      "pathParams": [
+        "product:1340"
+      ],
+      "body": {
+        "benefits": [
+          {
+            "id": "{benefit:license:1340.id}",
+            "order": 0
+          }
+        ]
+      },
+      "purpose": "Attach the license-key benefit to \"Tidewater Pro — Monthly\"",
+      "dependsOn": [
+        "benefit:license:1340",
+        "product:1340"
+      ]
+    },
+    {
+      "step": 10,
+      "id": "product:1341",
+      "type": "product.create",
+      "method": "POST",
+      "path": "/v1/products",
+      "body": {
+        "name": "Tidewater Pro — Yearly",
+        "description": "Desktop studio app — macOS and Windows, with updates and support.",
+        "visibility": "public",
+        "prices": [
+          {
+            "amount_type": "fixed",
+            "price_amount": 9900,
+            "price_currency": "usd"
+          }
+        ],
+        "recurring_interval": "year",
+        "recurring_interval_count": 1,
+        "metadata": {
+          "ls_product_id": "641",
+          "ls_variant_id": "1341"
+        }
+      },
+      "purpose": "Create Polar product for \"Tidewater Pro — Yearly\" ($99.00 / 1 year)",
+      "dependsOn": []
+    },
+    {
+      "step": 11,
+      "id": "benefit:license:1341",
+      "type": "benefit.create",
+      "method": "POST",
+      "path": "/v1/benefits",
+      "body": {
+        "type": "license_keys",
+        "description": "Tidewater Pro license key",
+        "properties": {
+          "prefix": "TPX",
+          "activations": {
+            "limit": 5,
+            "enable_customer_admin": true
+          }
+        }
+      },
+      "purpose": "License key benefit for \"Tidewater Pro\" — prefix TPX, 5 activation(s), self-serve deactivation on",
+      "dependsOn": []
+    },
+    {
+      "step": 12,
+      "id": "attach:benefit:license:1341:product:1341",
+      "type": "product.attachBenefit",
+      "method": "POST",
+      "path": "/v1/products/{product:1341.id}/benefits",
+      "pathParams": [
+        "product:1341"
+      ],
+      "body": {
+        "benefits": [
+          {
+            "id": "{benefit:license:1341.id}",
+            "order": 0
+          }
+        ]
+      },
+      "purpose": "Attach the license-key benefit to \"Tidewater Pro — Yearly\"",
+      "dependsOn": [
+        "benefit:license:1341",
+        "product:1341"
+      ]
+    },
+    {
+      "step": 13,
+      "id": "product:1350",
+      "type": "product.create",
+      "method": "POST",
+      "path": "/v1/products",
+      "body": {
+        "name": "Tidewater Starter Kit — Starter Kit",
+        "description": "Preset pack, sample sessions and a setup guide as a ZIP download.",
+        "visibility": "public",
+        "prices": [
+          {
+            "amount_type": "fixed",
+            "price_amount": 1900,
+            "price_currency": "usd"
+          }
+        ],
+        "metadata": {
+          "ls_product_id": "642",
+          "ls_variant_id": "1350"
+        }
+      },
+      "purpose": "Create Polar product for \"Tidewater Starter Kit — Starter Kit\" ($19.00)",
+      "dependsOn": []
+    },
+    {
+      "step": 14,
+      "id": "product:1360",
+      "type": "product.create",
+      "method": "POST",
+      "path": "/v1/products",
+      "body": {
+        "name": "Legacy Pack (2023) — Legacy",
+        "description": "Discontinued 2023 bundle kept for existing buyers.",
+        "visibility": "public",
+        "prices": [
+          {
+            "amount_type": "fixed",
+            "price_amount": 1500,
+            "price_currency": "usd"
+          }
+        ],
+        "metadata": {
+          "ls_product_id": "643",
+          "ls_variant_id": "1360"
+        }
+      },
+      "purpose": "Create Polar product for \"Legacy Pack (2023) — Legacy\" ($15.00)",
+      "dependsOn": []
+    }
+  ],
+  "verifyNotes": [
+    "Request bodies use Polar API field names for Polar-Version 2026-10. Run against the Polar sandbox first (https://sandbox-api.polar.sh) — --apply stops on the first non-2xx response and writes the response body to apply-log.json.",
+    "Existing customers, subscriptions, license keys and files are moved by Polar's built-in migration (Settings → Migrations → connect Lemon Squeezy), not by this plan. Use this plan for new-sale catalog setup in a fresh Polar organization."
+  ]
+}
