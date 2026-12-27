@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.crisp-studio-free/crisp-polar-kit",
+  "title": "Crisp Polar Kit",
+  "description": "Workers + Polar starter, Lemon Squeezy → Polar migration CLI, and a local MCP server. Pro $49.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/crisp-studio-free/crisp-polar-kit",
+    "source": "github",
+    "id": "1513328668"
+  },
+  "websiteUrl": "https://crisp-studio-hub.pages.dev/crisp-polar-kit/demo/"
+}
